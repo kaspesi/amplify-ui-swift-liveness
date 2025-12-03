@@ -10,12 +10,15 @@ import SwiftUI
 struct GetReadyPageView: View {
     let beginCheckButtonDisabled: Bool
     let onBegin: () -> Void
+    let onEnd: () -> Void
 
     init(
         onBegin: @escaping () -> Void,
+        onEnd: @escaping () -> Void,
         beginCheckButtonDisabled: Bool = false
     ) {
         self.onBegin = onBegin
+        self.onEnd = onEnd
         self.beginCheckButtonDisabled = beginCheckButtonDisabled
     }
 
@@ -37,6 +40,7 @@ struct GetReadyPageView: View {
                 }.padding()
             }
             beginCheckButton
+            endCheckButton
         }
     }
 
@@ -51,7 +55,22 @@ struct GetReadyPageView: View {
         )
         .disabled(beginCheckButtonDisabled)
         .frame(height: 52)
-        ._background { Color.livenessPrimaryBackground }
+        .background(Color.gridPink)
+        .cornerRadius(14)
+        .padding([.leading, .trailing])
+        .padding(.bottom, 16)
+    }
+    private var endCheckButton: some View {
+        Button(
+            action: onEnd,
+            label: {
+                Text(LocalizedStrings.get_ready_end_check)
+                    .foregroundColor(.livenessPrimaryLabel)
+                    .frame(maxWidth: .infinity)
+            }
+        )
+        .frame(height: 52)
+        .background(Color.gridGrayBlue)
         .cornerRadius(14)
         .padding([.leading, .trailing])
         .padding(.bottom, 16)
@@ -72,6 +91,6 @@ struct GetReadyPageView: View {
 
 struct GetReadyPageView_Previews: PreviewProvider {
     static var previews: some View {
-        GetReadyPageView(onBegin: {})
+        GetReadyPageView(onBegin: {}, onEnd: {})
     }
 }

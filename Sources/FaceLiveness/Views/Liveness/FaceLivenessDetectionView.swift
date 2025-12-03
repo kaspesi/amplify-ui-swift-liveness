@@ -24,7 +24,7 @@ import protocol AWSPluginsCore.AWSCredentialsProvider
 public struct FaceLivenessDetectorView: View {
   @StateObject var viewModel: FaceLivenessDetectionViewModel
   @Binding var isPresented: Bool
-  @ObservedObject var finalImageViewModel: FinalImageViewModel
+//  @ObservedObject var finalImageViewModel: FinalImageViewModel
   @State var displayState: DisplayState = .awaitingCameraPermission
   @State var displayingCameraPermissionsNeededAlert = false
 
@@ -32,6 +32,7 @@ public struct FaceLivenessDetectorView: View {
   let onCompletion: (Result<Void, FaceLivenessDetectionError>) -> Void
 
   let sessionTask: Task<FaceLivenessSession, Error>
+  let onEnd: () -> Void
 
   public init(
     sessionID: String,
@@ -39,23 +40,25 @@ public struct FaceLivenessDetectorView: View {
     region: String,
     disableStartView: Bool = false,
     isPresented: Binding<Bool>,
-    finalImageViewModel: finalImageViewModel,
-    onCompletion: @escaping (Result<Void, FaceLivenessDetectionError>) -> Void
+//    finalImageViewModel: FinalImageViewModel,
+    onCompletion: @escaping (Result<Void, FaceLivenessDetectionError>) -> Void,
+    onEnd: @escaping () -> Void
   ) {
     self.disableStartView = disableStartView
     self._isPresented = isPresented
-    self.finalImageViewModel = finalImageViewModel
+//    self.finalImageViewModel = finalImageViewModel
     self.onCompletion = onCompletion
-
+    self.onEnd = onEnd
     let videoChunker = VideoChunker(
       assetWriter: LivenessAVAssetWriter(),
       assetWriterDelegate: VideoChunker.AssetWriterDelegate(),
-      assetWriterInput: LivenessAVAssetWriterInput(),
-      onSingleFrameCaptured: { image in
-        DispatchQueue.main.async {
-          finalImageViewModel.capturedImage = image
-        }
-      }
+      assetWriterInput: LivenessAVAssetWriterInput()
+//      ,
+//      onSingleFrameCaptured: { image in
+//        DispatchQueue.main.async {
+//          finalImageViewModel.capturedImage = image
+//        }
+//      }
     )
 
     self.sessionTask = Task {
@@ -106,14 +109,16 @@ public struct FaceLivenessDetectorView: View {
     region: String,
     disableStartView: Bool = false,
     isPresented: Binding<Bool>,
-    finalImageViewModel: finalImageViewModel,
+//    finalImageViewModel: FinalImageViewModel,
     onCompletion: @escaping (Result<Void, FaceLivenessDetectionError>) -> Void,
-    captureSession: LivenessCaptureSession
+    captureSession: LivenessCaptureSession,
+    onEnd: @escaping () -> Void
   ) {
     self.disableStartView = disableStartView
     self._isPresented = isPresented
-    self.finalImageViewModel = finalImageViewModel
+//    self.finalImageViewModel = finalImageViewModel
     self.onCompletion = onCompletion
+    self.onEnd = onEnd
 
     self.sessionTask = Task {
       let session = try await AWSPredictionsPlugin.startFaceLivenessSession(
@@ -170,6 +175,7 @@ public struct FaceLivenessDetectorView: View {
           guard displayState != .displayingLiveness else { return }
           displayState = .displayingLiveness
         },
+        onEnd: self.onEnd,
         beginCheckButtonDisabled: false
       )
       .onAppear {

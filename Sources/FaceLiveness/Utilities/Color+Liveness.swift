@@ -7,6 +7,16 @@
 
 import SwiftUI
 
+struct GridColors {
+    let red: Double
+    let green: Double
+    let blue: Double
+
+    var color: Color {
+        return Color(red: red, green: green, blue: blue)
+    }
+}
+
 extension Color {
     static let livenessPrimaryBackground = Color.dynamicColors(
         light: .hex("#047D95"),
@@ -52,4 +62,7 @@ extension Color {
         light: .hex("#AEB3B7"), 
         dark: .white
     )
+
+    static let gridPink = GridColors(red: 0.99, green: 0.09, blue: 0.36).color
+    static let gridGrayBlue = GridColors(red: 63 / 255, green: 81 / 255, blue: 124 / 255).color // #3F517C
 }

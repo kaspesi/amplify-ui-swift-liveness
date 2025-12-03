@@ -29,6 +29,9 @@ enum LocalizedStrings {
     /// en = "Start video check"
     static let get_ready_begin_check = "amplify_ui_liveness_get_ready_begin_check".localized()
 
+    /// en = "Cancel"
+    static let get_ready_end_check = "amplify_ui_liveness_get_ready_end_check".localized()
+
     /// en = "REC"
     static let challenge_recording_indicator_label = "amplify_ui_liveness_challenge_recording_indicator_label".localized()
 

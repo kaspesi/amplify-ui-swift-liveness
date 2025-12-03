@@ -17,13 +17,14 @@ final class VideoChunker {
   let pixelBufferAdaptor: AVAssetWriterInputPixelBufferAdaptor
   var startTimeSeconds: Double?
   var provideSingleFrame: ((UIImage) -> Void)?
-  var onSingleFrameCaptured: ((UIImage) -> Void)?
+//  var onSingleFrameCaptured: ((UIImage) -> Void)?
 
   init(
     assetWriter: AVAssetWriter,
     assetWriterDelegate: AssetWriterDelegate,
-    assetWriterInput: AVAssetWriterInput,
-    onSingleFrameCaptured: ((UIImage) -> Void)? = nil
+    assetWriterInput: AVAssetWriterInput
+//    ,
+//    onSingleFrameCaptured: ((UIImage) -> Void)? = nil
   ) {
     self.assetWriter = assetWriter
     self.assetWriterDelegate = assetWriterDelegate
@@ -32,7 +33,7 @@ final class VideoChunker {
     self.assetWriterInput.expectsMediaDataInRealTime = true
     self.assetWriter.delegate = assetWriterDelegate
     self.assetWriter.add(assetWriterInput)
-    self.onSingleFrameCaptured = onSingleFrameCaptured
+//    self.onSingleFrameCaptured = onSingleFrameCaptured
   }
 
   func start() {
@@ -67,9 +68,9 @@ final class VideoChunker {
       guard let imageBuffer = buffer.imageBuffer else { return }
       let singleFrame = singleFrame(from: imageBuffer)
       provideSingleFrame?(singleFrame)
-      if let uiImage = singleFrameToUIImage(from: imageBuffer) {
-        onSingleFrameCaptured?(uiImage)
-      }
+//      if let uiImage = singleFrameToUIImage(from: imageBuffer) {
+//        onSingleFrameCaptured?(uiImage)
+//      }
       state = .complete
     }
 
